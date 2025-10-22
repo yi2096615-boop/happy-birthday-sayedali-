@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy birthday Sayedali ✨</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* التنسيقات العامة للصفحة لخلق أجواء احتفالية */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* لون وردي فاتح ودافئ (هادئ) */
+            font-family: 'Changa', sans-serif; 
+            color: #333;
+            overflow: hidden; 
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* تطبيق الخط المائل والعريض */
+        p, h1, h2 {
+            font-weight: 700; 
+            font-style: italic; 
+        }
+
+        /* العنوان الرئيسي */
+        h1 {
+            color: #c2185b; /* لون وردي داكن وهادئ */
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px #fff;
+        }
+
+        .cake-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        
+        .cake-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* تصميم الكعكة */
+        .cake {
+            width: 200px;
+            height: 100px;
+            background-color: #ffb6c1; /* لون الكعكة الأصلي (دافئ) */
+            border-radius: 5px 5px 20px 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .candle-stick {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 40px;
+            background-color: #fff; 
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            z-index: 10;
+        }
+
+        .flame {
+            /* لون اللهب الأصفر الساطع يجب أن يبقى للحفاظ على شكل النار */
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background-color: #ffcc00; 
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 10px 2px #ffcc00, 0 0 20px 5px rgba(255, 165, 0, 0.7);
+            transition: all 0.3s ease-in-out; 
+            z-index: 11;
+            animation: flicker 1s infinite alternate;
+        }
+
+        .flame.off {
+            opacity: 0;
+            box-shadow: none;
+            width: 0;
+            height: 0;
+        }
+
+        /* تنبيه الضغط على الشمعة */
+        #click-hint {
+            margin-top: 15px;
+            font-size: 1.1em;
+            color: #c2185b; /* لون هادئ وواضح */
+            font-weight: bold;
+            animation: pulse 1.5s infinite; 
+        }
+
+        /* تصميم الرسالة المخفية */
+        #birthday-message {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            max-width: 650px;
+            text-align: right;
+            line-height: 1.8;
+            opacity: 0; 
+            transform: translateY(20px);
+            transition: opacity 1s ease-in, transform 1s ease-in;
+            direction: rtl; 
+            margin-top: 20px;
+        }
+
+        #birthday-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #birthday-message h2 {
+            color: #c2185b; /* لون هادئ وواضح */
+            border-bottom: 2px solid #c2185b;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        /* تلوين الكلمات في الرسالة (باستخدام ألوان هادئة ومريحة) */
+        .highlight-text {
+            color: #c2185b !important; /* لون وردي داكن للنصوص الهامة */
+            font-size: 1.1em !important;
+            font-weight: 900 !important;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-2px, -2px); }
+            50% { transform: translate(2px, 2px); }
+            75% { transform: translate(-2px, 2px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .cake-container.shaking {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        /* القصاصات والبالونات (نفس الألوان المشرقة للحفاظ على الإثارة عند الفتح فقط) */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #ffeb3b; 
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 15; 
+        }
+        
+        /* ... أكواد fall-confetti و balloon و float كما هي ... */
+        .confetti.fall { opacity: 1; animation: fall-confetti 3s ease-out forwards; }
+        @keyframes fall-confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+        .balloon { position: fixed; width: 60px; height: 75px; background: #ff91a4; border-radius: 50%; box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05); animation: float 10s ease-in-out infinite; z-index: -2; opacity: 0.8; }
+        .balloon:nth-child(2) { background: #b3e5fc; left: 15%; animation-duration: 12s; animation-delay: -1s; }
+        .balloon:nth-child(3) { background: #fffde7; left: 80%; animation-duration: 9s; animation-delay: -3s; }
+        .balloon::before { content: ''; position: absolute; width: 1px; height: 50px; background: rgba(0, 0, 0, 0.2); bottom: -50px; left: 50%; }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-50px) rotate(5deg); } }
+
+    </style>
+</head>
+<body>
+
+    <h1>Happy Birthday Sayedali 💞</h1>
+
+    <div class="cake-area">
+        <div class="cake-container" onclick="blowOutCandle()">
+            <div class="cake"></div>
+            <div class="candle-stick">
+                <div id="flame" class="flame"></div>
+            </div>
+        </div>
+        <div id="click-hint">انقر على الشمعة للاحتفال! 👆</div>
+    </div>
+
+    <div id="birthday-message">
+        <h2>happy birthday Sayedali <span class="emoji">💕</span></h2>
+        
+        <p>أتمنى لك عيد ميلاد <span class="highlight-text">دافئ</span> مليان <span class="highlight-text">سعادة وراحة</span>، وأيام حلوة تملؤها الطمأنينة والنجاح.</p>
+        <p><span class="highlight-text">سنة جديدة من عمرك</span>، أتمنى تكون أجمل وأخف على قلبك، مليانة لحظات تضحكك من القلب وتخليك فخور بنفسك.</p>
+        <p>أعرفك كشخص <span class="highlight-text">صالح وذكي</span>، وعندي يقين إنك بتوصل لأماكن أجمل وأعلى في حياتك، لأنك تستحق كل خير وكل شيء جميل.</p>
+        <p>أتمنى لك <span class="highlight-text">مستقبل مشرق</span> يحمل لك كل ما تتمنى، وصحة وعافية، وسعادة ما تفارقك أبدًا. إن شاءالله ربي يرزقك مستقبل حلو، مليان فرص حلوة وناس تفرحك وتقدّرك.</p>
+        <p>وجودك في حياتي من <span class="highlight-text">أجمل الصدف</span>، وذكراك دائمًا تترك في قلبي شعور دافئ ما ينوصف.</p>
+        <p style="text-align: center; margin-top: 30px;">**عيد ميلاد سعيد، وكل سنة وأنت بخير وأقرب لأحلامك** <span class="emoji">🌷</span></p>
+    </div>
+    
+    <audio id="birthday-music" src="happy_birthday.mp3" loop preload="auto"></audio>
+
+    <div class="balloon" style="left: 5%;"></div>
+    <div class="balloon" style="left: 45%; animation-duration: 8s; animation-delay: -2s; background: #c8e6c9;"></div>
+    <div class="balloon" style="left: 85%; animation-duration: 11s; animation-delay: -4s; background: #ffccbc;"></div>
+
+    <script>
+        
+        function createConfetti(count) {
+            const colors = ['#ff6e96', '#ff91a4', '#b3e5fc', '#c8e6c9', '#ffccbc'];
+            for (let i = 0; i < count; i++) { 
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw'; 
+                confetti.style.top = Math.random() * -10 + 'vh'; 
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.animationDelay = Math.random() * 2 + 's'; 
+                document.body.appendChild(confetti);
+
+                setTimeout(() => { confetti.classList.add('fall'); }, 10);
+                setTimeout(() => { confetti.remove(); }, 3500); 
+            }
+        }
+
+        function blowOutCandle() {
+            const cakeContainer = document.querySelector('.cake-container');
+            const flame = document.getElementById('flame');
+            const message = document.getElementById('birthday-message');
+            
+            cakeContainer.classList.add('shaking');
+            flame.classList.add('off');
+            document.getElementById('click-hint').style.display = 'none';
+
+            createConfetti(30); 
+
+            setTimeout(() => {
+                cakeContainer.classList.remove('shaking');
+                message.classList.add('show');
+                createConfetti(50); 
+                
+                // ** تشغيل الموسيقى **
+                document.getElementById('birthday-music').play();
+                
+            }, 400); 
+
+            cakeContainer.onclick = null;
+        }
+
+    </script>
+</body>
+</html>
